@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.env
+.git
+.github
+test
+README.md
+frontend/node_modules
+frontend/.vite
+frontend/dist
+backend/node_modules
+public
+src

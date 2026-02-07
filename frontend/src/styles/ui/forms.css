@@ -1,0 +1,25 @@
+.search-form {
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.url-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1rem;
+}
+
+.error-message {
+  color: #dc2626;
+  margin-top: 1rem;
+  text-align: center;
+}
