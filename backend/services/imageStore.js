@@ -1,3 +1,6 @@
+/**
+ * Загрузка изображений товаров и сохранение в MinIO.
+ */
 const axios = require("axios");
 const path = require("path");
 const crypto = require("crypto");

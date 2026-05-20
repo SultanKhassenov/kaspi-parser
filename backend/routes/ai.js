@@ -1,3 +1,6 @@
+/**
+ * Роуты AI-анализа и проверки конфигурации.
+ */
 const express = require('express');
 const { getSnapshotsByPeriod, getProductWithHistory } = require('../services/productService');
 const { generateAIAnalysis, getAIConfigStatus } = require('../services/aiService');
@@ -5,6 +8,7 @@ const { generateAIAnalysis, getAIConfigStatus } = require('../services/aiService
 const router = express.Router();
 
 /**
+ * Маршрут AI анализа по выбранному периоду.
  * POST /api/ai/analyze
  * Анализ изменений товара за период с помощью Gemini
  */
@@ -70,6 +74,7 @@ router.post('/ai/analyze', async (req, res, next) => {
 });
 
 /**
+ * Маршрут проверки конфигурации AI.
  * GET /api/ai/health
  * Диагностика AI конфигурации
  */

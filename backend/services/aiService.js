@@ -20,6 +20,7 @@ async function generateAIAnalysis(product, snapshots, stats) {
   
   let analysis = null;
   
+  // Предпочитаем Gemini при наличии ключа, иначе используем локальный анализ.
   if (provider === 'gemini' && hasGeminiKey) {
     try {
       analysis = await generateWithGemini(product, snapshots, stats);

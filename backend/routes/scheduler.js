@@ -1,8 +1,12 @@
+/**
+ * Роуты управления планировщиком парсинга.
+ */
 const express = require('express');
 const router = express.Router();
 const { runImmediateParsing, getSchedulerStatus } = require('../services/scheduler');
 
 /**
+ * Маршрут запуска парсинга вручную.
  * POST /api/scheduler/run
  * Запустить парсинг немедленно (для тестирования)
  */
@@ -25,6 +29,7 @@ router.post('/scheduler/run', async (req, res) => {
 });
 
 /**
+ * Маршрут получения статуса планировщика.
  * GET /api/scheduler/status
  * Статус планировщика
  */

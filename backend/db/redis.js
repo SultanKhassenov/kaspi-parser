@@ -1,3 +1,6 @@
+/**
+ * Клиент Redis и вспомогательные методы кэширования.
+ */
 const redis = require('redis');
 
 // Конфигурация Redis из переменных окружения
@@ -50,7 +53,7 @@ async function connectRedis() {
   }
 }
 
-// Graceful shutdown
+// Корректное завершение
 process.on('SIGINT', async () => {
   await redisClient.quit();
   console.log('[Redis] Connection closed');

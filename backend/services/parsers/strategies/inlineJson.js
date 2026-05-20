@@ -1,3 +1,6 @@
+/**
+ * Стратегия парсинга inline JSON (__NEXT_DATA__ и похожие блоки).
+ */
 const { safeJsonParse } = require("../utils");
 
 function extractFromInlineJson(html) {

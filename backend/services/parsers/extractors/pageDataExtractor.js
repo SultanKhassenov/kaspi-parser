@@ -1,5 +1,5 @@
 /**
- * Data Extractors for Kaspi.kz Pages
+ * Извлечение основных данных о товаре со страницы Kaspi.kz.
  */
 
 /**

@@ -1,3 +1,6 @@
+/**
+ * Стратегия парсинга через DOM/селекторы (Cheerio).
+ */
 function extractFromDom($) {
   let title = $("h1").first().text().trim();
   if (!title) {

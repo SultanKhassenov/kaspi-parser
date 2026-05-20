@@ -1,3 +1,6 @@
+/**
+ * Операции с товарами и их историей в PostgreSQL.
+ */
 const { pool } = require('../db/postgres');
 
 /**

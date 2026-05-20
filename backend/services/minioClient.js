@@ -1,3 +1,6 @@
+/**
+ * Клиент MinIO и базовые операции с bucket.
+ */
 const Minio = require("minio");
 
 const MINIO_ENDPOINT = process.env.MINIO_ENDPOINT || "localhost:9000";
@@ -7,6 +10,7 @@ const MINIO_BUCKET = process.env.MINIO_BUCKET || "kaspi-images";
 const MINIO_PUBLIC_ENDPOINT = process.env.MINIO_PUBLIC_ENDPOINT || null;
 
 function parseEndpoint(endpoint) {
+  // Принимаем host:port или URL и нормализуем настройки клиента.
   const hasProtocol = endpoint.startsWith("http://") || endpoint.startsWith("https://");
   const url = new URL(hasProtocol ? endpoint : `http://${endpoint}`);
   return {
@@ -27,6 +31,7 @@ const minioClient = new Minio.Client({
 });
 
 async function ensureBucket() {
+  // Проверяем наличие bucket и создаем при первом запуске.
   const exists = await minioClient.bucketExists(MINIO_BUCKET);
   if (!exists) {
     await minioClient.makeBucket(MINIO_BUCKET, "us-east-1");

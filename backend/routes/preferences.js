@@ -1,8 +1,12 @@
+/**
+ * Роуты сохранения и получения пользовательских настроек.
+ */
 const express = require('express');
 const router = express.Router();
 const { pool } = require('../db/postgres');
 
 /**
+ * Маршрут сохранения выбранного города пользователя.
  * POST /api/preferences/city
  * Сохранить выбранный город пользователя
  */
@@ -43,6 +47,7 @@ router.post('/preferences/city', async (req, res) => {
 });
 
 /**
+ * Маршрут получения сохраненного города пользователя.
  * GET /api/preferences/city
  * Получить сохраненный город пользователя
  */

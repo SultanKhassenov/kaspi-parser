@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PriceChart } from '../components/PriceChart';
 import { AIAnalysis } from '../components/AIAnalysis';
@@ -6,10 +7,13 @@ import { ProductStats } from '../components/product/ProductStats';
 import { ProductTrackingButton } from '../components/product/ProductTrackingButton';
 import { ProductToggleSection } from '../components/product/ProductToggleSection';
 import { ProductSnapshotsTable } from '../components/product/ProductSnapshotsTable';
+import { ReviewAnalysis } from '../components/ReviewAnalysis';
 import { useProductDetails } from '../hooks/useProductDetails';
+import { MessageSquare, TrendingUp } from 'lucide-react';
 
 export function ProductDetailPage() {
   const { id } = useParams();
+  const [currentTab, setCurrentTab] = useState('reviews'); // 'reviews' | 'tracking'
   const {
     data,
     loading,
@@ -77,15 +81,6 @@ export function ProductDetailPage() {
           <div className="chart-section">
             <div className="skeleton skeleton-chart" />
           </div>
-
-          <div className="ai-section">
-            <div className="skeleton skeleton-title skeleton-w-40" />
-            <div className="ai-skeleton-lines skeleton-stack">
-              <div className="skeleton skeleton-line skeleton-w-90" />
-              <div className="skeleton skeleton-line skeleton-w-80" />
-              <div className="skeleton skeleton-line skeleton-w-70" />
-            </div>
-          </div>
         </div>
       </div>
     );
@@ -95,6 +90,8 @@ export function ProductDetailPage() {
     return <div className="container">Товар не найден</div>;
   }
 
+  const aiAnalysis = data.aiAnalysis || null;
+
   return (
     <div className="container">
       {toast && (
@@ -103,6 +100,8 @@ export function ProductDetailPage() {
         </div>
       )}
       <div className="product-detail">
+        
+        {/* Product Basic Header Section */}
         <div className="product-header">
           <ProductMedia
             title={product.title}
@@ -132,20 +131,49 @@ export function ProductDetailPage() {
           </div>
         </div>
 
-        {snapshots.length > 1 && (
-          <div className="chart-section">
-            <PriceChart snapshots={snapshots} />
+        {/* Global Page Tabs System: Reviews priority, Price secondary */}
+        <div className="global-page-tabs">
+          <button 
+            className={`global-tab-btn ${currentTab === 'reviews' ? 'active' : ''}`}
+            onClick={() => setCurrentTab('reviews')}
+          >
+            <MessageSquare size={18} /> NLP-анализ отзывов
+          </button>
+          <button 
+            className={`global-tab-btn ${currentTab === 'tracking' ? 'active' : ''}`}
+            onClick={() => setCurrentTab('tracking')}
+          >
+            <TrendingUp size={18} /> Цены и характеристики
+          </button>
+        </div>
+
+        {/* Tab 1 Content: Reviews Analysis (Top Priority) */}
+        {currentTab === 'reviews' && (
+          <div className="tab-pane-content animate-fade-in">
+            <ReviewAnalysis analysis={aiAnalysis} productId={id} />
           </div>
         )}
 
-        <AIAnalysis productId={id} snapshots={snapshots} />
+        {/* Tab 2 Content: Price Tracking and specs (Collapsed by default) */}
+        {currentTab === 'tracking' && (
+          <div className="tab-pane-content animate-fade-in">
+            {snapshots.length > 1 && (
+              <div className="chart-section">
+                <PriceChart snapshots={snapshots} />
+              </div>
+            )}
 
-        <ProductToggleSection
-          sellers={sellers}
-          characteristics={characteristics}
-        />
+            <AIAnalysis productId={id} snapshots={snapshots} />
 
-        <ProductSnapshotsTable snapshots={snapshots} />
+            <ProductToggleSection
+              sellers={sellers}
+              characteristics={characteristics}
+            />
+
+            <ProductSnapshotsTable snapshots={snapshots} />
+          </div>
+        )}
+
       </div>
     </div>
   );

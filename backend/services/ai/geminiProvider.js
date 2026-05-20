@@ -1,10 +1,9 @@
 /**
- * Google Gemini Flash Provider (FREE)
+ * Провайдер Google Gemini для генерации анализа.
  */
 
 /**
- * Генерация анализа через Gemini Flash 1.5 (FREE API)
- * Стоимость: БЕСПЛАТНО (до 15 запросов/минуту)
+ * Генерация анализа через Gemini (API).
  */
 async function generateWithGemini(product, snapshots, stats) {
   const apiKey = process.env.GEMINI_API_KEY;

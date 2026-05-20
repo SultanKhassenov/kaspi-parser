@@ -1,5 +1,5 @@
 /**
- * Fallback Mathematical Analysis
+ * Фоллбэк-анализ на основе математики (без AI).
  */
 
 /**

@@ -1,3 +1,6 @@
+/**
+ * Прокси для выдачи изображений из MinIO.
+ */
 const express = require("express");
 const { minioClient, MINIO_BUCKET } = require("../services/minioClient");
 

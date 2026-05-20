@@ -1,3 +1,6 @@
+/**
+ * Точка входа backend: инициализация сервисов, роутов и запуск сервера.
+ */
 const path = require("path");
 const fs = require("fs");
 const dotenv = require("dotenv");
@@ -37,7 +40,24 @@ async function main() {
       await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS characteristics JSONB DEFAULT '[]'::jsonb");
       await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS selected_options JSONB DEFAULT '[]'::jsonb");
       await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS description TEXT");
-      console.log("[Startup] Product extras columns ensured");
+      
+      // Создаем таблицу отзывов, если она отсутствует
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS product_reviews (
+          id SERIAL PRIMARY KEY,
+          product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+          author TEXT NOT NULL,
+          rating INTEGER NOT NULL,
+          text TEXT,
+          date TEXT,
+          sentiment TEXT DEFAULT 'neutral',
+          flags JSONB DEFAULT '[]'::jsonb,
+          created_at TIMESTAMP DEFAULT NOW()
+        )
+      `);
+      await pool.query("CREATE INDEX IF NOT EXISTS idx_reviews_product_id ON product_reviews(product_id)");
+      
+      console.log("[Startup] Product extras columns and product_reviews table ensured");
     } catch (err) {
       console.warn("[Startup] Failed to ensure product columns:", err.message);
     }
@@ -62,6 +82,12 @@ async function main() {
   const app = express();
   app.use(express.json({ limit: "2mb" }));
 
+  // Request logger
+  app.use((req, res, next) => {
+    console.log(`[Express] ${req.method} ${req.url}`);
+    next();
+  });
+
   // CORS (для локальной разработки)
   app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', 'http://localhost:5173');
@@ -82,7 +108,7 @@ async function main() {
   app.use("/api", trackingRoute);
   app.use("/images", imageProxyRoute);
 
-  // Serve React build in production
+  // Раздача frontend сборки в продакшене
   const frontendPath = path.join(__dirname, "..", "frontend", "dist");
   app.use(express.static(frontendPath));
 
@@ -97,6 +123,7 @@ async function main() {
 
   app.use((err, req, res, next) => {
     const status = err.status || 500;
+    console.error(`[Express Error] ${req.method} ${req.url} - ${status} - ${err.message}`, err.stack || err);
     res.status(status).json({ error: err.message || "Internal error" });
   });
 

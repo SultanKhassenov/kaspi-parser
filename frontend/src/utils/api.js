@@ -34,10 +34,10 @@ export async function apiRequest(endpoint, options = {}) {
  */
 export const api = {
   // Парсинг товара
-  parseProduct: (url) => 
+  parseProduct: (url, maxReviews = 300) => 
     apiRequest('/api/parse', {
       method: 'POST',
-      body: JSON.stringify({ url }),
+      body: JSON.stringify({ url, max_reviews: maxReviews }),
     }),
 
   // Получить все товары
@@ -47,6 +47,17 @@ export const api = {
   // Получить товар с историей
   getProduct: (id) => 
     apiRequest(`/api/products/${id}`),
+
+  // Получить отзывы товара с пагинацией и фильтрами
+  getProductReviews: (id, params = {}) => {
+    const query = new URLSearchParams();
+    Object.keys(params).forEach(key => {
+      if (params[key] !== undefined && params[key] !== null) {
+        query.append(key, params[key]);
+      }
+    });
+    return apiRequest(`/api/products/${id}/reviews?${query.toString()}`);
+  },
 
   // Удалить товар
   deleteProduct: (id) => 

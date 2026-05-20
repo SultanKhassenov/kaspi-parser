@@ -1,3 +1,6 @@
+/**
+ * Главный парсер карточки товара Kaspi.kz с каскадом стратегий.
+ */
 const cheerio = require("cheerio");
 const { fetchHtml, deduplicateSellers } = require("./utils");
 const { parseLdJson, extractFromLdJson } = require("./strategies/ldJson");
@@ -19,7 +22,7 @@ async function parseKaspiProduct(url) {
     html = puppeteerData?.html || null;
   }
 
-  // Fallback: если Puppeteer отключен или не вернул HTML, загружаем статический HTML
+  // Резервный путь: если Puppeteer отключен или не вернул HTML, загружаем статический HTML
   if (!html && !puppeteerData) {
     html = await fetchHtml(url);
   } else if (!html && puppeteerData) {

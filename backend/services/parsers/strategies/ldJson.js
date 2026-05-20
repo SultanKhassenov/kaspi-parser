@@ -1,3 +1,6 @@
+/**
+ * Стратегия парсинга structured data (LD+JSON).
+ */
 const { safeJsonParse } = require("../utils");
 
 function parseLdJson($) {

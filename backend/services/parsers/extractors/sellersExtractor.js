@@ -1,5 +1,5 @@
 /**
- * Sellers Extractor with Pagination
+ * Извлечение продавцов с пагинацией.
  */
 
 /**

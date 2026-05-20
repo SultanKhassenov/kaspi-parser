@@ -70,3 +70,19 @@ CREATE TRIGGER update_user_preferences_updated_at
   BEFORE UPDATE ON user_preferences
   FOR EACH ROW
   EXECUTE FUNCTION update_updated_at_column();
+
+-- Таблица отзывов для системы ReviewScan
+CREATE TABLE IF NOT EXISTS product_reviews (
+  id SERIAL PRIMARY KEY,
+  product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  author TEXT NOT NULL,
+  rating INTEGER NOT NULL,
+  text TEXT,
+  date TEXT,
+  sentiment TEXT DEFAULT 'neutral', -- 'positive', 'neutral', 'negative'
+  flags JSONB DEFAULT '[]'::jsonb, -- ['duplicate_text', 'rating_mismatch', 'too_short']
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Индекс для быстрой выборки отзывов по ID товара
+CREATE INDEX IF NOT EXISTS idx_reviews_product_id ON product_reviews(product_id);

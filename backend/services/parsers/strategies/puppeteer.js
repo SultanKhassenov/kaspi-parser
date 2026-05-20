@@ -1,5 +1,5 @@
 /**
- * Puppeteer Parser for Kaspi.kz
+ * Стратегия парсинга через Puppeteer для Kaspi.kz.
  */
 
 const puppeteer = require("puppeteer");

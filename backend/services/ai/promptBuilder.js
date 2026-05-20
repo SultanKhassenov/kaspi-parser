@@ -1,5 +1,5 @@
 /**
- * Prompt Builder for AI Analysis
+ * Построитель промпта для AI-анализа.
  */
 
 /**
@@ -7,10 +7,6 @@
  */
 function buildPrompt(product, snapshots, stats) {
   const safeStats = stats || {};
-  const formatNumber = (value, digits = 2) => {
-    if (typeof value !== 'number' || Number.isNaN(value)) return 'н/д';
-    return value.toLocaleString('ru-KZ', { maximumFractionDigits: digits });
-  };
   const formatPrice = (value) => {
     if (typeof value !== 'number' || Number.isNaN(value)) return 'н/д';
     return `${value.toLocaleString('ru-KZ')} ₸`;

@@ -1,3 +1,6 @@
+/**
+ * Инициализация пула PostgreSQL и проверка соединения.
+ */
 const { Pool } = require('pg');
 
 // Конфигурация PostgreSQL из переменных окружения
@@ -31,7 +34,7 @@ async function testConnection() {
   }
 }
 
-// Graceful shutdown
+// Корректное завершение
 process.on('SIGINT', async () => {
   await pool.end();
   console.log('[PostgreSQL] Pool closed');

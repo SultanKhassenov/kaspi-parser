@@ -33,6 +33,9 @@ services:
       # AI Provider
       AI_PROVIDER: ${AI_PROVIDER:-gemini}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      # Монтируем бэкенд для мгновенного обновления Node.js файлов на хосте
+      - ./backend:/app/backend
     depends_on:
       postgres:
         condition: service_healthy
@@ -40,6 +43,21 @@ services:
         condition: service_started
       minio:
         condition: service_started
+      ai-service:
+        condition: service_started
+
+  ai-service:
+    build:
+      context: ./ai-service
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+    volumes:
+      - ./ai-service:/app
+      - transformers-cache:/root/.cache/huggingface
+    # Запуск uvicorn с флагом --reload для мгновенного горячего релоада изменений в Python
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 
   postgres:
     image: postgres:16-alpine
@@ -87,3 +105,4 @@ volumes:
   postgres-data:
   redis-data:
   minio-data:
+  transformers-cache:

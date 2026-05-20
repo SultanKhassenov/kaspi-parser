@@ -1,8 +1,12 @@
+/**
+ * Роут включения/выключения отслеживания товара.
+ */
 const express = require('express');
 const router = express.Router();
 const { pool } = require('../db/postgres');
 
 /**
+ * Маршрут включения/выключения отслеживания товара.
  * PATCH /api/products/:id/tracking
  * Включить/выключить отслеживание товара
  */

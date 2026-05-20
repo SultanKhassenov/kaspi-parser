@@ -1,3 +1,6 @@
+/**
+ * Утилиты парсера: загрузка HTML, безопасный JSON и нормализация продавцов.
+ */
 const axios = require("axios");
 
 const USER_AGENT =

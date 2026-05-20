@@ -1,3 +1,6 @@
+/**
+ * Планировщик периодического парсинга товаров.
+ */
 const cron = require('node-cron');
 const { getAllProducts } = require('./productService');
 const { parseKaspiProduct } = require('./parsers');
@@ -23,13 +26,13 @@ function initScheduler() {
     console.log(`[Scheduler] Initializing with schedule: ${schedule}`);
   }
   
-  // Проверяем валидность cron выражения
+  // Проверяем валидность cron-выражения до запуска.
   if (!cron.validate(schedule)) {
     console.error(`[Scheduler] Invalid cron schedule: ${schedule}`);
     return false;
   }
   
-  // Создаем задачу
+  // Планируем задачу и не допускаем параллельных запусков.
   scheduledTask = cron.schedule(schedule, async () => {
     if (isRunning) {
       console.warn('[Scheduler] Previous run still in progress, skipping this tick');
@@ -39,13 +42,11 @@ function initScheduler() {
     await runScheduledParsing();
   });
   
-  console.log('[Scheduler] ✓ Scheduled task initialized');
+  console.log('[Scheduler] Scheduled task initialized');
   return true;
 }
 
-/**
- * Запуск запланированного парсинга отслеживаемых товаров
- */
+// Запуск запланированного парсинга отслеживаемых товаров
 async function runScheduledParsing() {
   const startTime = Date.now();
   const debug = process.env.DEBUG === 'true';
@@ -54,7 +55,7 @@ async function runScheduledParsing() {
   isRunning = true;
   
   try {
-    // Получаем только товары с включенным отслеживанием
+    // Берем только товары с включенным отслеживанием.
     const { pool } = require('../db/postgres');
     const result = await pool.query(
       'SELECT * FROM products WHERE is_tracking = true ORDER BY updated_at ASC'
@@ -76,7 +77,7 @@ async function runScheduledParsing() {
       unchanged: 0
     };
     
-    // Парсим каждый товар по очереди
+    // Парсим последовательно, чтобы не перегружать источник.
     for (const product of products) {
       try {
         if (debug) {
@@ -91,7 +92,7 @@ async function runScheduledParsing() {
           results.unchanged++;
         }
         
-        // Пауза между запросами (чтобы не спамить Kaspi)
+        // Небольшая пауза между запросами для снижения нагрузки.
         await delay(2000); // 2 секунды
         
       } catch (err) {
@@ -121,7 +122,7 @@ async function runScheduledParsing() {
 async function parseAndSaveProduct(url) {
   const debug = process.env.DEBUG === 'true';
   
-  // Парсим товар
+  // Парсим товар и сохраняем карточку и снимок.
   const parsed = await parseKaspiProduct(url);
   
   if (debug) {
@@ -203,7 +204,7 @@ function delay(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-// Graceful shutdown
+// Корректное завершение
 process.on('SIGINT', () => {
   stopScheduler();
 });
